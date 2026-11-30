@@ -172,7 +172,7 @@
     .dow div { padding: 7px; text-align: center; font-size: 11px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
     .day {
-      min-height: 92px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      position: relative; min-height: 92px; padding: 6px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 3px; min-width: 0; transition: background .15s;
     }
     .day:nth-child(7n) { border-right: none; }
@@ -259,6 +259,24 @@
     .tg-head .today b { color: var(--accent); }
     .tg-head .today { background: linear-gradient(180deg, rgba(92,200,240,.12), transparent); }
     .tg-allday { border-bottom: 1px solid var(--border); }
+    .tg-period { border-bottom: 1px solid var(--border); padding: 5px 0; row-gap: 4px; }
+    .tg-period > div:first-child { grid-column: 1; font-size: 16px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+    .pspan { margin: 0 4px; padding: 5px 12px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 800; color: #ffe3a3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      background: linear-gradient(90deg, rgba(232,181,74,.32), rgba(232,181,74,.1)); box-shadow: inset 0 0 0 1px rgba(232,181,74,.6); }
+    .pspan small { font-weight: 600; color: #d9c08a; margin-left: 6px; }
+    .pspan.cont-l { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; }
+    .pspan.cont-r { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
+    .pspan:hover { background: linear-gradient(90deg, rgba(232,181,74,.45), rgba(232,181,74,.16)); }
+    body.tv .pspan { font-size: 17px; padding: 6px 14px; }
+    .dots { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 6px; }
+    .dayDot { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; cursor: pointer; font-size: 11px; overflow: hidden;
+      background: color-mix(in srgb, var(--c) 22%, var(--surface)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 65%, transparent); transition: transform .15s; }
+    .dayDot:hover { transform: scale(1.2); }
+    .dayDot .cico { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .dayDot.past { opacity: .4; }
+    .day .num + .dots, .day .num ~ .dots { position: absolute; top: 8px; right: 8px; margin: 0; }
+    .tg-head .dots { display: flex; justify-content: center; margin: 4px 0 0; }
+    body.tv .dayDot { width: 26px; height: 26px; }
     .tg-allday > div { padding: 5px; border-left: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .tg-allday > div:first-child { border-left: none; font-size: 9.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; align-items: flex-end; justify-content: center; padding-right: 8px; }
     .tg-body { position: relative; }
@@ -299,6 +317,31 @@
 
     /* Copier + toast */
     .copy-btn { align-self: flex-start; margin-top: 4px; }
+    /* ---- Mode TV : horloge, QR, écran CE SOIR ---- */
+    .tvonly { display: none; }
+    body.tv .tvonly { display: flex; }
+    #tvClock { flex-direction: column; align-items: center; line-height: 1; }
+    #tvClock b { font-family: 'Rajdhani', sans-serif; font-size: 64px; font-weight: 700; letter-spacing: 2px; color: #fff; text-shadow: 0 0 30px rgba(92,200,240,.45); font-variant-numeric: tabular-nums; }
+    #tvClock b small { font-size: 30px; color: #8fdcf7; margin-left: 4px; }
+    #tvClock span { margin-top: 6px; font-size: 15px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: #e8b54a; }
+    #tvQr { align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 14px; background: rgba(12,15,21,.85); box-shadow: inset 0 0 0 1px rgba(92,200,240,.35); }
+    #tvQr img { width: 86px; height: 86px; border-radius: 8px; image-rendering: pixelated; }
+    #tvQr span { font-size: 13px; font-weight: 700; line-height: 1.35; color: #dfe7f0; }
+    #tvTonight { position: fixed; inset: 0; z-index: 36; display: none; align-items: center; justify-content: center; gap: 70px; padding: 50px 80px 100px; opacity: 0; transition: opacity .8s;
+      background: radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--c, #2fd6e8) 28%, #06080c), #04060a 70%); }
+    body.tv #tvTonight { display: flex; pointer-events: none; }
+    body.tv #tvTonight.show { opacity: 1; pointer-events: auto; }
+    #tvTonight .tt-img { max-height: 100%; max-width: 42%; border-radius: 18px; box-shadow: 0 0 80px color-mix(in srgb, var(--c) 45%, transparent), 0 30px 80px rgba(0,0,0,.6); }
+    #tvTonight .tt-img.round { max-width: 34vh; border-radius: 50%; }
+    #tvTonight .tt-info { display: flex; flex-direction: column; gap: 14px; max-width: 52%; }
+    #tvTonight .tt-lab { align-self: flex-start; font-family: 'Rajdhani', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: 4px; color: #fff; padding: 4px 22px; border-radius: 14px; background: var(--c); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 60%, transparent); animation: tnPulse 1.6s ease-in-out infinite; }
+    #tvTonight.live .tt-lab { background: #16a34a; }
+    #tvTonight .tt-t { font-family: 'Rajdhani', sans-serif; font-size: 72px; font-weight: 700; line-height: 1.02; }
+    #tvTonight .tt-s { font-size: 28px; color: #c9d3df; }
+    #tvTonight .tt-cd { margin-top: 18px; font-family: 'Rajdhani', sans-serif; font-size: 150px; font-weight: 700; line-height: .9; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 50px color-mix(in srgb, var(--c) 70%, transparent); }
+    #tvTonight .tt-cd small { display: block; font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 4px; color: #c9d3df; margin-bottom: 8px; text-shadow: none; }
+    #tvTonight.soon .tt-cd { animation: ttBlink 1.2s ease-in-out infinite; color: #ffd166; }
+    @keyframes ttBlink { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
     /* Galerie des événements */
     #gallery { margin: 26px 0 40px; }
     .gal-h { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font-family: 'Rajdhani', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: 1px; color: #ffe3a3; }
@@ -590,7 +633,9 @@
     body.tv .box { width: auto; flex: 1; max-width: 560px; padding: 16px 20px; }
     body.tv .mrow .t { font-size: 20px; }
     body.tv .mrow .s { font-size: 15px; }
-    body.tv .mrow .r b { font-size: 34px; }
+    body.tv .mrow .r b { font-size: 30px; white-space: nowrap; }
+    body.tv .mrow .r { flex-shrink: 0; }
+    body.tv .mrow .t, body.tv .mrow .s { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     body.tv .box-head { font-size: 13px; }
     body.tv .wday { min-height: calc(100vh - 250px); }
     body.tv .wday-head b { font-size: 40px; }
@@ -646,6 +691,8 @@
         </div>
       </div>
     </div>
+    <div class="tvonly" id="tvClock"><b id="tvTime">--:--</b><span id="tvDate"></span></div>
+    <div class="tvonly" id="tvQr"><img src="data:image/png;base64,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" alt="QR code"><span>📱 Scanne pour<br>ouvrir l'agenda</span></div>
     <div class="status">
       <div class="box" id="nowBox"></div>
       <div class="box" id="upBox"></div>
@@ -689,6 +736,7 @@
 <div id="tip"></div>
 <div id="lightbox"><img alt="Affiche"><button class="close" data-lbclose>×</button></div>
 <div id="tvPoster"><img alt=""><div class="tvp-info"></div></div>
+<div id="tvTonight"></div>
 <div id="toast"></div>
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
@@ -729,7 +777,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261130134011';
+  var BUILD = '20261130135700';
 
   var state = {
     cursor: new Date(),
@@ -1124,6 +1172,37 @@
     return state.hidden.indexOf('events') === -1 && CALENDARS.every(function (c) { return c.key === 'events' || state.hidden.indexOf(c.key) !== -1; });
   }
 
+  // ---------- Mode TV : horloge + écran CE SOIR ----------
+  function hms(ms) { var t = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), x = t % 60; return (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(x).padStart(2, '0'); }
+  function tonightEvent() {
+    var now = new Date();
+    return visible().filter(function (x) { return x.cal === 'events' && !x.allDay && !x.tentative && sameDay(x.start, now) && x.end > now; })
+      .sort(function (a, b) { return a.start - b.start; })[0];
+  }
+  var ttTick = 0, ttKey = '';
+  setInterval(function () {
+    if (!state.tv) return;
+    var now = new Date();
+    $('tvTime').innerHTML = fmtTime(now) + '<small>' + String(now.getSeconds()).padStart(2, '0') + '</small>';
+    var dl = fmtLongDate(now); $('tvDate').textContent = dl;
+    var e = tonightEvent(), box = $('tvTonight');
+    if (!e) { box.classList.remove('show'); ttKey = ''; return; }
+    var live = e.start <= now, img = e.poster || e.logo, key = e.id + live;
+    if (key !== ttKey) {
+      ttKey = key;
+      box.style.setProperty('--c', calByKey[e.cal].color);
+      box.innerHTML = (img ? '<img class="tt-img' + (e.poster ? '' : ' round') + '" src="' + esc(img) + '" alt="">' : '') +
+        '<div class="tt-info"><div class="tt-lab">' + (live ? '🟢 EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</div>' +
+        '<div class="tt-t">' + esc(e.title) + '</div><div class="tt-s">🕘 ' + fmtTime(e.start) + ' – ' + fmtTime(e.end) + (e.location ? ' · 📍 ' + esc(e.location) : '') + '</div>' +
+        '<div class="tt-cd"><small>' + (live ? 'FIN DANS' : 'COMMENCE DANS') + '</small><span></span></div></div>';
+    }
+    box.classList.toggle('live', live);
+    box.classList.toggle('soon', !live && e.start - now < 30 * 60000);
+    box.querySelector('.tt-cd span').textContent = hms(live ? e.end - now : e.start - now);
+    ttTick = (ttTick + 1) % 30;               // 20 s de planning, puis 10 s d'écran CE SOIR
+    box.classList.toggle('show', ttTick >= 20);
+  }, 1000);
+
   // ---------- Galerie des événements ----------
   var lastGallery = '';
   function renderGallery() {
@@ -1224,6 +1303,11 @@
     return label ? '<div class="band pband' + (e.end <= new Date() ? ' past' : '') + '" style="--c:#e8b54a"' + idxAttr(e) + '>' + label + '</div>' : '';
   }
 
+  function isDot(e) { return e.allDay && !isPeriod(e) && e.cal !== 'events'; }
+  function dotHtml(e) {
+    var c = calByKey[e.cal];
+    return '<span class="dayDot' + (e.end <= new Date() ? ' past' : '') + '" style="--c:' + c.color + '" title="' + esc(e.title) + ' · toute la journée"' + idxAttr(e) + '>' + ico(c) + '</span>';
+  }
   function bandHtml(e) {
     var c = calByKey[e.cal];
     return '<div class="band' + (e.end <= new Date() ? ' past' : '') + '" style="--c:' + c.color + '"' + idxAttr(e) + '>' + esc(e.title) + '</div>';
@@ -1258,9 +1342,10 @@
     for (var d = new Date(r.start); d < r.end; d = addDays(d, 1)) {
       var evs = map[dayKey(d)] || [];
       var periods = evs.filter(isPeriod);
-      var bands = evs.filter(function (e) { return e.allDay && !isPeriod(e); }), timed = evs.filter(function (e) { return !e.allDay; });
+      var dots = evs.filter(isDot);
+      var bands = evs.filter(function (e) { return e.allDay && !isPeriod(e) && !isDot(e); }), timed = evs.filter(function (e) { return !e.allDay; });
       var c = 'day' + (d.getMonth() !== state.cursor.getMonth() ? ' out' : '') + (sameDay(d, today) ? ' today' : '') + (d.getDay() % 6 === 0 ? ' weekend' : '') + (periods.length ? ' period' : '');
-      html += '<div class="' + c + '"' + (periods.length ? ' title="' + esc(periods.map(function (p) { return p.title + ' (' + periodText(p) + ')'; }).join(' · ')) + '"' : '') + '><div class="num" data-day="' + d.toISOString() + '" title="Voir le programme du jour">' + d.getDate() + '</div>';
+      html += '<div class="' + c + '"' + (periods.length ? ' title="' + esc(periods.map(function (p) { return p.title + ' (' + periodText(p) + ')'; }).join(' · ')) + '"' : '') + '><div class="num" data-day="' + d.toISOString() + '" title="Voir le programme du jour">' + d.getDate() + '</div>' + (dots.length ? '<span class="dots">' + dots.map(dotHtml).join('') + '</span>' : '');
       periods.forEach(function (e) { html += periodBand(e, d); });
       bands.slice(0, 2).forEach(function (e) { html += bandHtml(e); });
       timed.slice(0, 3).forEach(function (e) { html += evHtml(e); });
@@ -1297,11 +1382,13 @@
   function hourOf(d) { return d.getHours() + d.getMinutes() / 60; }
   function renderWeekGrid() {
     var s = startOfWeek(state.cursor), today = new Date(), t0 = startOfDay(today);
-    var evs = visible(), days = [], h0 = 18, h1 = 24, anyAllDay = false;
+    var evs = visible(), days = [], h0 = 20, h1 = 23, anyAllDay = false;
     for (var i = 0; i < 7; i++) {
       var d = addDays(s, i), dn = addDays(d, 1);
       var timed = evs.filter(function (e) { return !e.allDay && e.start >= d && e.start < dn; }).sort(function (a, b) { return a.start - b.start; });
-      var allday = evs.filter(function (e) { return e.allDay && e.start < dn && e.end > d; });
+      var alldayAll = evs.filter(function (e) { return e.allDay && e.start < dn && e.end > d; });
+      var allday = alldayAll.filter(function (e) { return !isPeriod(e) && !isDot(e); });
+      var wdots = alldayAll.filter(isDot);
       if (allday.length) anyAllDay = true;
       timed.forEach(function (e) {
         h0 = Math.min(h0, Math.floor(hourOf(e.start)));
@@ -1317,17 +1404,26 @@
         e._lane = l; cluster.push(e); cEnd = Math.max(cEnd, +e.end);
       });
       flush();
-      days.push({ d: d, timed: timed, allday: allday });
+      days.push({ d: d, timed: timed, allday: allday, dots: wdots });
     }
-    if (sameDay(startOfWeek(today), s)) { h0 = Math.min(h0, Math.floor(hourOf(today))); }
-    h0 = Math.max(0, h0); h1 = Math.min(24, h1); if (h1 - h0 < 5) h0 = Math.max(0, h1 - 5);
+    h0 = Math.max(0, h0); h1 = Math.min(24, h1); if (h1 - h0 < 4) h0 = Math.max(0, h1 - 4);
     var H = h1 - h0;
-    var px = state.tv ? Math.max(40, Math.floor((innerHeight - (anyAllDay ? 330 : 290)) / H)) : 56;
+    // périodes (ex. concours) : une seule bande sur la semaine
+    var wEnd = addDays(s, 7), periods = evs.filter(function (e) { return isPeriod(e) && e.start < wEnd && e.end > s; });
+    var px = state.tv ? Math.max(40, Math.floor((innerHeight - (anyAllDay ? 420 : 380) - periods.length * 40) / H)) : Math.max(56, Math.min(84, Math.floor(480 / H)));
     state.tg = { h0: h0, h1: h1, px: px };
 
     var html = '<div class="tg-row tg-head"><div></div>' + days.map(function (x, i) {
-      return '<div class="' + (sameDay(x.d, today) ? 'today' : '') + '"><small>' + DOW[i] + '</small><b>' + x.d.getDate() + '</b></div>';
+      return '<div class="' + (sameDay(x.d, today) ? 'today' : '') + '"><small>' + DOW[i] + '</small><b>' + x.d.getDate() + '</b>' + (x.dots.length ? '<span class="dots">' + x.dots.map(dotHtml).join('') + '</span>' : '') + '</div>';
     }).join('') + '</div>';
+    if (periods.length) {
+      html += '<div class="tg-row tg-period"><div>🎁</div>' + periods.map(function (e) {
+        var a = Math.max(0, Math.round((startOfDay(e.start) - s) / 86400000)), b = Math.min(7, Math.round((startOfDay(e.end) - s) / 86400000));
+        var started = e.start < s, ends = e.end <= wEnd;
+        return '<div class="pspan' + (started ? ' cont-l' : '') + (!ends ? ' cont-r' : '') + '" style="grid-column:' + (a + 2) + ' / ' + (b + 2) + '"' + idxAttr(e) + '>' +
+          (started ? '◀ ' : '📸 ') + esc(e.title) + ' <small>' + periodText(e) + (hasDraw(e) ? ' · 🎅 tirage le ' + lastDay(e).getDate() : '') + '</small>' + (!ends ? ' ▶' : '') + '</div>';
+      }).join('') + '</div>';
+    }
     if (anyAllDay) html += '<div class="tg-row tg-allday"><div>Journée</div>' + days.map(function (x) { return '<div>' + x.allday.map(bandHtml).join('') + '</div>'; }).join('') + '</div>';
     html += '<div class="tg-row tg-body" style="height:' + (H * px) + 'px;--hpx:' + px + 'px"><div class="tg-hours">';
     for (var h = h0 + 1; h < h1; h++) html += '<span style="top:' + ((h - h0) * px) + 'px">' + String(h).padStart(2, '0') + ':00</span>';
@@ -1535,7 +1631,7 @@
   // Diaporama des affiches en mode TV
   var tvPi = 0;
   setInterval(function () {
-    if (!state.tv) return;
+    if (!state.tv || tonightEvent()) return;
     var list = posterEvents(); if (!list.length) return;
     var e = list[tvPi++ % list.length], c = calByKey[e.cal], box = $('tvPoster'), d = fmtLongDate(e.start);
     box.querySelector('img').src = e.poster;
