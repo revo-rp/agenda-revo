@@ -1,0 +1,16 @@
+{
+  "name": "Agenda Revo — Événements & Sécurité",
+  "short_name": "Agenda Revo",
+  "description": "Événements et missions de sécurité de GTA RP Revolution, mis à jour en direct.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06080c",
+  "theme_color": "#06080c",
+  "lang": "fr",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
