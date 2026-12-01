@@ -317,6 +317,12 @@
 
     /* Copier + toast */
     .copy-btn { align-self: flex-start; margin-top: 4px; }
+    .status-note { margin: -4px 0 12px; text-align: right; font-size: 12px; color: #9aa6b4; }
+    .status-note b { color: #e8b54a; font-weight: 700; }
+    body.tv .status-note { display: none; }
+    @media (max-width: 900px) { .status-note { text-align: left; font-size: 11.5px; } }
+    .status-row span:last-child { font-size: 13px; color: #b8c2cf; line-height: 1.5; }
+    .status-row b { color: #e8b54a; }
     /* ---- Mode TV : horloge, QR, écran CE SOIR ---- */
     .tvonly { display: none; }
     body.tv .tvonly { display: flex; }
@@ -699,6 +705,7 @@
       <div class="box" id="upBox"></div>
     </div>
   </header>
+  <div class="status-note">ℹ️ Horaires prévus à titre indicatif. Si une entreprise n'ouvre pas, fiez-vous au <b>Statut des entreprises</b> en jeu.</div>
 
   <div id="notice"></div>
   <div id="tonight"></div>
@@ -778,7 +785,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261130142035';
+  var BUILD = '20261201135237';
 
   var state = {
     cursor: new Date(),
@@ -1528,6 +1535,7 @@
       items.push('<span style="--c:' + c.color + '"><b>' + (i ? 'ENSUITE' : 'PROCHAINE') + '</b> ' + ico(c) + ' ' + esc(e.title) + ' · ' + dayLabel(e.start) + ' ' + fmtTime(e.start) + '</span>');
     });
     if (!items.length) items.push('<span style="--c:#5cc8f0"><b>GTA RP REVOLUTION</b> Aucune mission prévue pour le moment</span>');
+    items.splice(Math.min(2, items.length), 0, '<span style="--c:#e8b54a"><b>ℹ️ INFO</b> Si une entreprise n\'ouvre pas, fiez-vous au Statut des entreprises en jeu</span>');
     var html = items.join('');
     if (html === lastTicker) return;
     lastTicker = html;
@@ -1695,6 +1703,7 @@
       '<div class="row"><span class="k">⏱️</span><span>' + status + '</span></div>' +
       (!e.allDay && e.start <= now && e.end > now ? '<div class="prog"><i style="width:' + progress(e) + '%"></i></div>' : '') +
       (e.location ? '<div class="row"><span class="k">📍</span><span>' + esc(e.location) + '</span></div>' : '') +
+      (e.cal !== 'events' ? '<div class="row status-row"><span class="k">ℹ️</span><span>Horaires prévus à titre indicatif. Si une entreprise n\'ouvre pas, fiez-vous au <b>Statut des entreprises</b> en jeu.</span></div>' : '') +
       (e.agents.length ? '<div class="row"><span class="k">👥</span><div><div style="margin-bottom:7px;font-weight:700">' + e.agents.length + ' agent' + (e.agents.length > 1 ? 's' : '') + '</div><div class="agents">' +
         e.agents.map(function (a) { return '<span class="agent"><i>' + esc(initials(a)) + '</i>' + esc(a) + '</span>'; }).join('') + '</div></div></div>' : '') +
       (e.description ? '<div class="row"><span class="k">📝</span><div class="desc">' + linkify(e.description) + '</div></div>' : '') +
