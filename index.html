@@ -341,7 +341,7 @@
     #tvTonight .tt-img.round { max-width: 34vh; border-radius: 50%; }
     #tvTonight .tt-info { display: flex; flex-direction: column; gap: 14px; max-width: 52%; }
     #tvTonight .tt-lab { align-self: flex-start; font-family: 'Rajdhani', sans-serif; font-size: 44px; font-weight: 700; letter-spacing: 4px; color: #fff; padding: 4px 22px; border-radius: 14px; background: var(--c); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 60%, transparent); animation: tnPulse 1.6s ease-in-out infinite; }
-    #tvTonight.live .tt-lab { background: #16a34a; }
+    #tvTonight.live .tt-lab { background: #12151c; box-shadow: inset 0 0 0 2px rgba(255,90,106,.75), 0 0 40px rgba(255,59,78,.45); }
     #tvTonight .tt-t { font-family: 'Rajdhani', sans-serif; font-size: 72px; font-weight: 700; line-height: 1.02; }
     #tvTonight .tt-s { font-size: 28px; color: #c9d3df; }
     #tvTonight .tt-cd { margin-top: 18px; font-family: 'Rajdhani', sans-serif; font-size: 150px; font-weight: 700; line-height: .9; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 50px color-mix(in srgb, var(--c) 70%, transparent); }
@@ -364,7 +364,7 @@
     .gcard-img.glogo { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 35%, #10141c), #06080c 75%); }
     .gcard-img.glogo img { position: relative; inset: auto; flex: 0 0 62%; width: 62%; max-width: 62%; height: auto; height: auto; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 70%, transparent), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
     .gcard-badge { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: #1a1205; background: #e8b54a; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
-    .gcard-badge.live { background: #16a34a; color: #fff; }
+    .gcard-badge.live { background: rgba(14,17,24,.92); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,90,106,.7), 0 6px 16px rgba(0,0,0,.5); }
     .gcard-txt { padding: 14px 16px 16px; }
     .gcard-t { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15; }
     .gcard-s { margin-top: 5px; font-size: 13px; color: #b8c2cf; line-height: 1.45; }
@@ -385,7 +385,7 @@
       box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 26px color-mix(in srgb, var(--c) 25%, transparent); }
     .tonight::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,.12) 50%, transparent 65%); transform: translateX(-100%); animation: evbShine 4s ease-in-out infinite; pointer-events: none; }
     .tonight .tn-lab { flex-shrink: 0; font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 2px; color: #fff; padding: 3px 12px; border-radius: 8px; background: var(--c); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 60%, transparent); animation: tnPulse 1.6s ease-in-out infinite; }
-    .tonight.live .tn-lab { background: #16a34a; box-shadow: 0 0 18px rgba(74,222,128,.6); }
+    .tonight.live .tn-lab { background: #12151c; box-shadow: inset 0 0 0 1px rgba(255,90,106,.75), 0 0 18px rgba(255,59,78,.45); }
     @keyframes tnPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
     .tonight .tn-logo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .tonight .tn-t { flex: 1; min-width: 0; font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -455,7 +455,9 @@
     .ev.tent:hover, .wev.tent:hover, .tg-ev.tent:hover { opacity: .9; }
     .day:not(.today) .ev.tent.past { opacity: .25; }
     .band.pband.past { opacity: .45 !important; }
-    .evb-lab .live-tag { color: #4ade80; } .evb-lab .live-tag::before { background: #4ade80; }
+    .evb-lab .live-tag { color: #ff5a6a; }
+    .rdot { display: inline-block; width: .55em; height: .55em; margin-right: .45em; border-radius: 50%; background: #ff3b4e; vertical-align: .08em; box-shadow: 0 0 0 0 rgba(255,59,78,.7); animation: rdotPulse 1.4s ease-in-out infinite; }
+    @keyframes rdotPulse { 0% { box-shadow: 0 0 0 0 rgba(255,59,78,.7); opacity: 1; } 50% { opacity: .35; } 70% { box-shadow: 0 0 0 .5em rgba(255,59,78,0); } 100% { box-shadow: 0 0 0 0 rgba(255,59,78,0); opacity: 1; } }
 
     /* Événements avec affiche */
     .ev.has-poster { box-shadow: inset 0 0 0 1px rgba(232,181,74,.75), 0 0 12px rgba(232,181,74,.25); }
@@ -801,7 +803,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261201144320';
+  var BUILD = '20261201144949';
 
   var state = {
     cursor: new Date(),
@@ -1216,7 +1218,7 @@
       ttKey = key;
       box.style.setProperty('--c', calByKey[e.cal].color);
       box.innerHTML = (img ? '<img class="tt-img' + (e.poster ? '' : ' round') + '" src="' + esc(img) + '" alt="">' : '') +
-        '<div class="tt-info"><div class="tt-lab">' + (live ? '🟢 EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</div>' +
+        '<div class="tt-info"><div class="tt-lab">' + (live ? '<i class="rdot"></i>EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</div>' +
         '<div class="tt-t">' + esc(e.title) + '</div><div class="tt-s">🕘 ' + fmtTime(e.start) + ' – ' + fmtTime(e.end) + (e.location ? ' · 📍 ' + esc(e.location) : '') + '</div>' +
         '<div class="tt-cd"><small>' + (live ? 'FIN DANS' : 'COMMENCE DANS') + '</small><span></span></div></div>';
     }
@@ -1235,7 +1237,7 @@
       .sort(function (a, b) { return a.start - b.start; });
     var html = list.length ? '<div class="gal-h">🎟️ Prochains événements</div><div class="gal-grid">' + list.map(function (e) {
       var c = calByKey[e.cal], running = e.start <= now, days = Math.round((startOfDay(e.start) - startOfDay(now)) / 86400000);
-      var badge = running ? '<span class="gcard-badge live">🟢 EN COURS</span>' : '<span class="gcard-badge">' + (days === 0 ? 'Aujourd\'hui' : days === 1 ? 'Demain' : 'J-' + days) + '</span>';
+      var badge = running ? '<span class="gcard-badge live"><i class="rdot"></i>EN COURS</span>' : '<span class="gcard-badge">' + (days === 0 ? 'Aujourd\'hui' : days === 1 ? 'Demain' : 'J-' + days) + '</span>';
       var img = e.poster ? '<div class="gcard-img"><div class="gbg" style="background-image:url(\'' + esc(thumb(e.poster)) + '\')"></div>' + thumbImg(e.poster, ' loading="lazy"') + '</div>'
         : '<div class="gcard-img glogo"><img src="' + esc(e.logo) + '" alt="" loading="lazy"></div>';
       return '<div class="gcard" style="--c:' + c.color + '"' + idxAttr(e) + '>' + badge + img +
@@ -1256,7 +1258,7 @@
     if (e) {
       var c = calByKey[e.cal], live = e.start <= now, img = e.logo || e.poster;
       html = '<div class="tonight' + (live ? ' live' : '') + '" style="--c:' + c.color + '"' + idxAttr(e) + '>' +
-        '<span class="tn-lab">' + (live ? '🟢 EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</span>' +
+        '<span class="tn-lab">' + (live ? '<i class="rdot"></i>EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</span>' +
         (img ? '<img class="tn-logo" src="' + esc(thumb(img)) + '" alt="">' : '') +
         '<div class="tn-t">' + esc(e.title) + '<small>' + fmtTime(e.start) + ' – ' + fmtTime(e.end) + (e.location ? ' · ' + esc(e.location) : '') + '</small></div>' +
         '<div class="tn-cd"><small>' + (live ? 'FIN DANS' : 'DANS') + '</small>' + duration(live ? e.end - now : e.start - now) + '</div></div>';
@@ -1323,7 +1325,7 @@
   function periodBand(e, d) {
     var label = sameDay(d, e.start) ? '📸 Début · ' + esc(e.title)
               : sameDay(d, lastDay(e)) ? (hasDraw(e) ? '🎅 Tirage au sort · ' : '🏁 Dernier jour · ') + esc(e.title)
-              : sameDay(d, new Date()) ? '🟢 En cours · ' + esc(e.title) : '';
+              : sameDay(d, new Date()) ? '🔴 En cours · ' + esc(e.title) : '';
     return label ? '<div class="band pband' + (e.end <= new Date() ? ' past' : '') + '" style="--c:#e8b54a"' + idxAttr(e) + '>' + label + '</div>' : '';
   }
 
@@ -1663,7 +1665,7 @@
     var list = posterEvents(); if (!list.length) return;
     var e = list[tvPi++ % list.length], c = calByKey[e.cal], box = $('tvPoster'), d = fmtLongDate(e.start);
     box.querySelector('img').src = e.poster;
-    box.querySelector('.tvp-info').innerHTML = '<div class="evb-lab">' + (e.start <= new Date() ? '🟢 En cours' : '🎟️ Événement à venir') + '</div><b>' + esc(e.title) + '</b><span>' + whenText(e) + (e.location ? ' · ' + esc(e.location) : '') + '</span><div class="evb-j">' + jLabel(e) + '</div>';
+    box.querySelector('.tvp-info').innerHTML = '<div class="evb-lab">' + (e.start <= new Date() ? '<span class="live-tag">EN COURS</span>' : '🎟️ Événement à venir') + '</div><b>' + esc(e.title) + '</b><span>' + whenText(e) + (e.location ? ' · ' + esc(e.location) : '') + '</span><div class="evb-j">' + jLabel(e) + '</div>';
     box.style.setProperty('--c', c.color);
     box.classList.add('show');
     setTimeout(function () { box.classList.remove('show'); }, 14000);
