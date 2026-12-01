@@ -802,7 +802,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261201143542';
+  var BUILD = '20261201143725';
 
   var state = {
     cursor: new Date(),
@@ -1258,7 +1258,7 @@
       var c = calByKey[e.cal], live = e.start <= now, img = e.logo || e.poster;
       html = '<div class="tonight' + (live ? ' live' : '') + '" style="--c:' + c.color + '"' + idxAttr(e) + '>' +
         '<span class="tn-lab">' + (live ? '🟢 EN COURS' : e.start.getHours() >= 17 ? '🔥 CE SOIR' : '🔥 AUJOURD\'HUI') + '</span>' +
-        (img ? '<img class="tn-logo" src="' + esc(img) + '" alt="">' : '') +
+        (img ? '<img class="tn-logo" src="' + esc(thumb(img)) + '" alt="">' : '') +
         '<div class="tn-t">' + esc(e.title) + '<small>' + fmtTime(e.start) + ' – ' + fmtTime(e.end) + (e.location ? ' · ' + esc(e.location) : '') + '</small></div>' +
         '<div class="tn-cd"><small>' + (live ? 'FIN DANS' : 'DANS') + '</small>' + duration(live ? e.end - now : e.start - now) + '</div></div>';
     }
