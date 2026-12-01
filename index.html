@@ -354,22 +354,30 @@
     .gal-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,181,74,.6), transparent); }
     .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
     @media (max-width: 1200px) { .gal-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .gal-grid { grid-template-columns: 1fr; } }
     .gcard { position: relative; display: flex; flex-direction: column; cursor: pointer; border-radius: 16px; overflow: hidden; background: rgba(12,15,21,.88); backdrop-filter: blur(6px);
       box-shadow: inset 0 0 0 1px rgba(232,181,74,.35), 0 14px 34px rgba(0,0,0,.5); transition: transform .3s, box-shadow .3s; }
     .gcard:hover { transform: translateY(-6px); box-shadow: inset 0 0 0 1px rgba(232,181,74,.8), 0 22px 44px rgba(0,0,0,.6), 0 0 34px rgba(232,181,74,.3); }
     .gcard-img { position: relative; overflow: hidden; background: #05070b; aspect-ratio: 4 / 5; }
     .gcard-img .gbg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(22px) brightness(.55) saturate(1.3); }
-    .gcard-img img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
+    .gcard-img img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
     .gcard:hover .gcard-img img { transform: scale(1.04); }
     .gcard-img.glogo { aspect-ratio: 4 / 5; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c) 35%, #10141c), #06080c 75%); }
-    .gcard-img.glogo img { flex: 0 0 62%; width: 62%; max-width: 62%; height: auto; height: auto; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 70%, transparent), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
+    .gcard-img.glogo img { position: relative; inset: auto; flex: 0 0 62%; width: 62%; max-width: 62%; height: auto; height: auto; border-radius: 50%; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 70%, transparent), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent); }
     .gcard-badge { position: absolute; top: 12px; right: 12px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-family: 'Rajdhani', sans-serif; font-size: 18px; font-weight: 700; color: #1a1205; background: #e8b54a; box-shadow: 0 6px 16px rgba(0,0,0,.5); }
     .gcard-badge.live { background: #16a34a; color: #fff; }
     .gcard-txt { padding: 14px 16px 16px; }
     .gcard-t { font-family: 'Rajdhani', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.15; }
     .gcard-s { margin-top: 5px; font-size: 13px; color: #b8c2cf; line-height: 1.45; }
     .gcard-s b { color: #e8b54a; font-weight: 700; }
+    @media (max-width: 560px) {
+      .gal-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .gcard { border-radius: 12px; }
+      .gcard-badge { top: 7px; right: 7px; padding: 3px 8px; font-size: 13px; }
+      .gcard-txt { padding: 9px 10px 11px; }
+      .gcard-t { font-size: 16px; }
+      .gcard-s { font-size: 11.5px; }
+      .gal-h { font-size: 21px; }
+    }
     body.tv #gallery { display: none; }
     /* Ruban CE SOIR */
     .tonight { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; margin-bottom: 10px; padding: 10px 16px; border-radius: 14px; cursor: pointer;
@@ -506,6 +514,15 @@
     .tvp-info .evb-j b { font-size: 90px; color: #e8b54a; margin: 0; }
     .tvp-info .evb-j small { font-size: 18px; }
     @media (max-width: 900px) { .evb-t { font-size: 17px; } .evb-j b { font-size: 22px; } }
+    @media (max-width: 700px) {
+      .evb-t, .tonight .tn-t { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .tonight .tn-t { font-size: 14px; line-height: 1.25; }
+      .tonight .tn-t small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .filters-row .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 3px 2px; margin: 0 -2px; scroll-snap-type: x proximity; }
+      .filters-row .filters::-webkit-scrollbar { display: none; }
+      .filters-row .filters .chip { flex-shrink: 0; scroll-snap-align: start; }
+      .filters-row .me { width: 100%; }
+    }
 
     /* Info-bulle */
     #tip {
@@ -785,7 +802,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261201135237';
+  var BUILD = '20261201143329';
 
   var state = {
     cursor: new Date(),
@@ -1220,7 +1237,7 @@
     var html = list.length ? '<div class="gal-h">🎟️ Prochains événements</div><div class="gal-grid">' + list.map(function (e) {
       var c = calByKey[e.cal], running = e.start <= now, days = Math.round((startOfDay(e.start) - startOfDay(now)) / 86400000);
       var badge = running ? '<span class="gcard-badge live">🟢 EN COURS</span>' : '<span class="gcard-badge">' + (days === 0 ? 'Aujourd\'hui' : days === 1 ? 'Demain' : 'J-' + days) + '</span>';
-      var img = e.poster ? '<div class="gcard-img"><div class="gbg" style="background-image:url(\'' + esc(e.poster) + '\')"></div><img src="' + esc(e.poster) + '" alt="" loading="lazy"></div>'
+      var img = e.poster ? '<div class="gcard-img"><div class="gbg" style="background-image:url(\'' + esc(thumb(e.poster)) + '\'),url(\'' + esc(e.poster) + '\')"></div>' + thumbImg(e.poster, ' loading="lazy"') + '</div>'
         : '<div class="gcard-img glogo"><img src="' + esc(e.logo) + '" alt="" loading="lazy"></div>';
       return '<div class="gcard" style="--c:' + c.color + '"' + idxAttr(e) + '>' + badge + img +
         '<div class="gcard-txt"><div class="gcard-t">' + esc(e.title) + '</div><div class="gcard-s"><b>' + whenText(e) + '</b>' + (e.location ? '<br>📍 ' + esc(e.location) : '') + '</div></div></div>';
@@ -1311,6 +1328,9 @@
     return label ? '<div class="band pband' + (e.end <= new Date() ? ' past' : '') + '" style="--c:#e8b54a"' + idxAttr(e) + '>' + label + '</div>' : '';
   }
 
+  // Miniature légère d'une affiche (affiches/mini/…), avec repli sur l'originale
+  function thumb(src) { return /^affiches\//.test(src) ? src.replace(/^affiches\//, 'affiches/mini/') : src; }
+  function thumbImg(src, extra) { return '<img src="' + esc(thumb(src)) + '" data-full="' + esc(src) + '" onerror="if(this.dataset.full&&this.src.indexOf(this.dataset.full)<0){this.src=this.dataset.full}" alt=""' + (extra || '') + '>'; }
   function isDot(e) { return e.allDay && !isPeriod(e) && e.cal !== 'events'; }
   function dotHtml(e) {
     var c = calByKey[e.cal];
@@ -1597,7 +1617,7 @@
     var html = list.map(function (e) {
       var c = calByKey[e.cal], running = e.start <= new Date();
       return '<div class="evb" style="--c:' + c.color + '"' + idxAttr(e) + '>' +
-        '<img src="' + esc(e.poster) + '" alt="" loading="lazy">' +
+        thumbImg(e.poster, ' loading="lazy"') +
         '<div class="evb-txt"><div class="evb-lab">' + (running ? '<span class="live-tag">EN COURS</span>' : '🎟️ Prochain événement') + '</div><div class="evb-t">' + esc(e.title) + '</div>' +
         '<div class="evb-s">' + whenText(e) + (e.location ? ' · ' + esc(e.location) : '') + '</div></div>' +
         '<div class="evb-j">' + jLabel(e) + '</div></div>';
