@@ -621,11 +621,10 @@
     body.tv .flipnum i.d { background: rgba(255,255,255,.07); border-radius: 6px; padding: 0 4px; margin: 0 1px; box-shadow: inset 0 -2px 0 rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.08); }
 
     /* ---------- OUVERTURE ---------- */
-    body.intro .logo-wrap { animation: popIn .8s cubic-bezier(.2,1.4,.4,1) both; }
-    body.intro .brand > div, body.intro .box, body.intro .filters-row, body.intro .card { animation: riseIn .7s cubic-bezier(.2,.8,.2,1) both; }
-    body.intro .brand > div { animation-delay: .15s; }
-    body.intro #nowBox { animation-delay: .3s; } body.intro #upBox { animation-delay: .4s; }
-    body.intro .filters-row { animation-delay: .5s; } body.intro .card { animation-delay: .6s; }
+    body.intro .logo-wrap { animation: popIn .45s cubic-bezier(.2,1.4,.4,1) both; }
+    body.intro .brand > div, body.intro .box, body.intro .status-note, body.intro .filters-row, body.intro .card { animation: riseIn .35s cubic-bezier(.2,.8,.2,1) both; }
+    body.intro #nowBox, body.intro #upBox, body.intro .status-note { animation-delay: .05s; }
+    body.intro .filters-row, body.intro .card { animation-delay: .1s; }
     @keyframes popIn { from { opacity: 0; transform: scale(.4) rotate(-25deg); } }
     @keyframes riseIn { from { opacity: 0; transform: translateY(18px); } }
     .cascade { animation: cascadeIn .45s cubic-bezier(.2,.8,.2,1) both; }
@@ -802,7 +801,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261201143725';
+  var BUILD = '20261201144320';
 
   var state = {
     cursor: new Date(),
@@ -1845,7 +1844,7 @@
 
   if (DEMO) showNotice('⚠️ Mode démo : événements d\'exemple. Ajoute ta clé API Google (ligne <b>API_KEY</b>) pour afficher tes vrais agendas.');
   var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (state.view === 'week') render(); }, 200); });
-  setTimeout(function () { document.body.classList.remove('intro'); }, 1600);
+  setTimeout(function () { document.body.classList.remove('intro'); }, 700);
   if (state.tv) state.view = 'week';
   // Mise à jour automatique du site quand une nouvelle version est publiée
   setInterval(function () {
