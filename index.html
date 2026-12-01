@@ -802,7 +802,7 @@
   var isMobile = function () { return window.matchMedia('(max-width: 900px)').matches; };
   var hasHover = window.matchMedia('(hover: hover)').matches;
   var params = new URLSearchParams(location.search);
-  var BUILD = '20261201143329';
+  var BUILD = '20261201143542';
 
   var state = {
     cursor: new Date(),
@@ -1237,7 +1237,7 @@
     var html = list.length ? '<div class="gal-h">🎟️ Prochains événements</div><div class="gal-grid">' + list.map(function (e) {
       var c = calByKey[e.cal], running = e.start <= now, days = Math.round((startOfDay(e.start) - startOfDay(now)) / 86400000);
       var badge = running ? '<span class="gcard-badge live">🟢 EN COURS</span>' : '<span class="gcard-badge">' + (days === 0 ? 'Aujourd\'hui' : days === 1 ? 'Demain' : 'J-' + days) + '</span>';
-      var img = e.poster ? '<div class="gcard-img"><div class="gbg" style="background-image:url(\'' + esc(thumb(e.poster)) + '\'),url(\'' + esc(e.poster) + '\')"></div>' + thumbImg(e.poster, ' loading="lazy"') + '</div>'
+      var img = e.poster ? '<div class="gcard-img"><div class="gbg" style="background-image:url(\'' + esc(thumb(e.poster)) + '\')"></div>' + thumbImg(e.poster, ' loading="lazy"') + '</div>'
         : '<div class="gcard-img glogo"><img src="' + esc(e.logo) + '" alt="" loading="lazy"></div>';
       return '<div class="gcard" style="--c:' + c.color + '"' + idxAttr(e) + '>' + badge + img +
         '<div class="gcard-txt"><div class="gcard-t">' + esc(e.title) + '</div><div class="gcard-s"><b>' + whenText(e) + '</b>' + (e.location ? '<br>📍 ' + esc(e.location) : '') + '</div></div></div>';
